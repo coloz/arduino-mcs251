@@ -1,6 +1,6 @@
 # arduino-mcs251
 
-面向 STC **MCS251** 芯片的 Arduino core。当前版本 **0.0.5**，支持 Windows x64 和 Apple Silicon macOS 15+，支持型号见下表。所有型号固定使用 `-mmcs251`，Arduino 架构标识为 `mcs251`。
+面向 STC **MCS251** 芯片的 Arduino core。当前版本 **0.0.6**，支持 Windows x64 和 Apple Silicon macOS 15+，支持型号见下表。所有型号固定使用 `-mmcs251`，Arduino 架构标识为 `mcs251`。
 
 项目维护人：arduino中文社区-奈何col（[arduino.me](https://arduino.me)）。
 
@@ -20,14 +20,14 @@ Arduino 构建入口为 Rust 原生 **`stcxx.exe` / `stcxx`**，通过 Clang →
 https://raw.githubusercontent.com/coloz/arduino-mcs251/main/package_mcs251_index.json
 ```
 
-在开发板管理器中安装 **mcs251 0.0.5**，然后选择对应型号。Arduino CLI 可使用：
+在开发板管理器中安装 **mcs251 0.0.6**，然后选择对应型号。Arduino CLI 可使用：
 
 ```powershell
 arduino-cli core update-index --additional-urls https://raw.githubusercontent.com/coloz/arduino-mcs251/main/package_mcs251_index.json
-arduino-cli core install stc:mcs251@0.0.5 --additional-urls https://raw.githubusercontent.com/coloz/arduino-mcs251/main/package_mcs251_index.json
+arduino-cli core install stc:mcs251@0.0.6 --additional-urls https://raw.githubusercontent.com/coloz/arduino-mcs251/main/package_mcs251_index.json
 ```
 
-安装资源见 [v0.0.5 Release](https://github.com/coloz/arduino-mcs251/releases/tag/v0.0.5)。本版修复 Windows 长路径编译与链接，完善 C/C++/汇编依赖处理、失败产物清理和诊断导出。升级后请清理旧构建缓存并重新编译，详见 [发布说明](RELEASE_NOTES.md)。
+安装资源见 [v0.0.6 Release](https://github.com/coloz/arduino-mcs251/releases/tag/v0.0.6)。本版修复 U8g2 等库裁剪后的模块身份误报，并在链接失败时区分 Flash 总量超限与代码段无法放置。升级后请清理旧构建缓存并重新编译，详见 [发布说明](RELEASE_NOTES.md)。
 
 开发板管理器会安装 `stcxx-toolchain` `0.3.0` 和 `stc-cli` `0.1.0-stc.2` 两项工具；`stc-cli` 负责 UART 和原生 USB 上传。
 
@@ -47,6 +47,8 @@ arduino-cli core install stc:mcs251@0.0.5 --additional-urls https://raw.githubus
 | AI8051U-34K16 | 16 KiB | 16 KiB |
 
 型号、存储布局和引脚掩码以 [devices.json](tools/variants/devices.json) 为准。物理 Flash 与当前已验证的可执行窗口不一定相同。具体封装也可能引出更少的 GPIO。
+
+编译时若程序超过所选板型的 Flash 上限，链接日志会显示 `Sketch uses ...` 和 `Sketch too big`，列出已用字节、容量上限及至少要减少的字节数。若单个代码段太大或没有足够的连续空间，链接器可能还没算出总占用，此时只提示放置失败的原因和容量上限。这是程序存储空间不足，不是动态 RAM 不足；可以精简代码、字体等常量，或选择容量更大的实际芯片。
 
 STC32CL8K48／64 提供硬件 Wire、SPI、PWM 和访问加速，默认 Wire 接线为 SDA=P3.3、SCL=P3.2。各型号外设能力和引脚配置见对应的 `variants/<型号>/pins_arduino.h`。
 

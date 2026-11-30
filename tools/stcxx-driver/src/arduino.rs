@@ -641,7 +641,19 @@ fn link_inner(
             forwarded.push(arg.clone());
         }
     }
-    run_compiler(platform, &forwarded)?;
+    let mem = hex.with_extension("mem");
+    let link_log = link_directory.join("stcxx/sdcc-link.log");
+    // A short-path workspace can survive a failed or interrupted build.
+    remove_file(&mem)?;
+    remove_file(&link_log)?;
+    if let Err(error) = run_compiler(platform, &forwarded) {
+        match crate::memory::link_failure(&mem, &link_log, args) {
+            Ok(Some(message)) => eprintln!("{message}"),
+            Ok(None) => (),
+            Err(e) => eprintln!("stcxx: cannot summarize linker diagnostics: {e:#}"),
+        }
+        return Err(error);
+    }
     let elf = crate::firmware::from_hex(&fs::read(hex)?)?;
     if hex != output.with_extension("stcxx.hex") {
         for extension in ["hex", "mem", "map", "lk"] {

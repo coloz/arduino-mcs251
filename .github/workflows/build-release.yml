@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: coloz/stcxx
-          ref: 2eb143463c9d934a360e78098b46dd1cc22105ef
+          ref: c44a2c09cc4e61d46a244b786af4df104fce7dd9
           path: stcxx
           sparse-checkout: |
             compiler
@@ -105,7 +105,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: coloz/stcxx
-          ref: 2eb143463c9d934a360e78098b46dd1cc22105ef
+          ref: c44a2c09cc4e61d46a244b786af4df104fce7dd9
           path: stcxx
           sparse-checkout: |
             compiler
