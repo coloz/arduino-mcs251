@@ -324,15 +324,6 @@ def assemble(drivers, output, supersedes=None):
         save(previous, old)
     run([sys.executable, ROOT / "scripts/create-native-release-index.py", "--platform", archive,
          "--assets", output, "--previous", previous, "--output", index])
-    if supersedes:
-        revised = archive.with_name(archive.stem + '-r2.zip')
-        require(not revised.exists(), 'Refusing to overwrite revised archive')
-        archive.rename(revised)
-        doc = json.loads(index.read_text(encoding='utf-8'))
-        entry = doc['packages'][0]['platforms'][0]
-        entry.update(archiveFileName=revised.name, url=entry['url'].removesuffix(archive.name) + revised.name)
-        save(index, doc)
-        archive = revised
     run([sys.executable, ROOT / "scripts/verify-release-assets.py", index, output, "--version", version])
     report = output / "release-validation.json"
     repository, run_id = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_RUN_ID")
@@ -359,7 +350,7 @@ def main():
     package = commands.add_parser("assemble")
     package.add_argument("--drivers", type=Path, required=True)
     package.add_argument("--output", type=Path, required=True)
-    package.add_argument("--supersedes", help="Exact SHA-256 of the original platform for a same-version r2 reissue")
+    package.add_argument("--supersedes", help="Exact SHA-256 of the platform being replaced without changing its version")
     args = parser.parse_args()
     if args.command == "validate-host":
         validate_host(args.host, args.work, args.arduino_cli, args.output)

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       supersedes:
-        description: Original platform SHA-256 (only for an explicit same-version r2 reissue)
+        description: Original platform SHA-256 (only for an explicit same-version replacement)
         required: false
         type: string
 

@@ -29,7 +29,7 @@ arduino-cli core install stc:mcs251@0.0.6 --additional-urls https://raw.githubus
 
 安装资源见 [v0.0.6 Release](https://github.com/coloz/arduino-mcs251/releases/tag/v0.0.6)。本版修复 U8g2 等库裁剪后的模块身份误报，并在链接失败时区分 Flash 总量超限与代码段无法放置。升级后请清理旧构建缓存并重新编译，详见 [发布说明](RELEASE_NOTES.md)。
 
-0.0.6 补发包（r2）依赖 `stcxx-toolchain` `0.3.1` 和 `stc-cli` `0.1.0-stc.2`。如已安装首发的 0.0.6，请刷新索引、卸载再重新安装同一版本，并清理旧构建缓存。`stc-cli` 负责 UART 和原生 USB 上传。
+0.0.6 依赖 `stcxx-toolchain` `0.3.1` 和 `stc-cli` `0.1.0-stc.2`。如果本机的 0.0.6 仍使用工具链 0.3.0，请刷新索引、卸载再重新安装同一版本，并清理旧构建缓存。`stc-cli` 负责 UART 和原生 USB 上传。
 
 ## 支持型号
 

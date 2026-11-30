@@ -14,10 +14,10 @@
           "architecture": "mcs251",
           "version": "0.0.6",
           "category": "Contributed",
-          "url": "https://github.com/coloz/arduino-mcs251/releases/download/v0.0.6/arduino-mcs251-0.0.6-r2.zip",
-          "archiveFileName": "arduino-mcs251-0.0.6-r2.zip",
-          "checksum": "SHA-256:f2ff33ace9d6eb21f358c8ae0b1f60b82f651b3d2d17e2a33d71feaeafc53f0a",
-          "size": "4184405",
+          "url": "https://github.com/coloz/arduino-mcs251/releases/download/v0.0.6/arduino-mcs251-0.0.6.zip",
+          "archiveFileName": "arduino-mcs251-0.0.6.zip",
+          "checksum": "SHA-256:2d502541245bfd7b34cb3fc4e9ddec0b579e7c93dc4c32b94beb8b47e386d5e9",
+          "size": "4037059",
           "boards": [
             {
               "name": "STC32G12K128"
