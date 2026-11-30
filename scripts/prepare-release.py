@@ -132,6 +132,16 @@ def validate_host(host, work, arduino_cli, output):
     dependencies = tools(work / "tools", host)
     evidence = output / "validation"
     evidence.mkdir(parents=True, exist_ok=True)
+    # Check the standalone driver and its own embedded SDK/locks, independently
+    # of the Arduino adapter tested below.
+    standalone = dependencies['stcxx-toolchain'] / 'bin' / HOSTS[host][1]
+    tool_version = json.loads((dependencies['stcxx-toolchain'] / 'toolchain.json').read_text())['version']
+    require(run([standalone, '--version']).startswith(f'stcxx {tool_version} ('), 'Unexpected standalone driver version')
+    probe = work / 'standalone-probe.c'
+    probe.write_text('int main(void) { return 0; }\n', encoding='ascii')
+    standalone_hex = work / 'standalone-probe.hex'
+    run([standalone, '--chip', 'ai8051u_34k16', probe, '-o', standalone_hex], evidence / 'standalone.log')
+    require(standalone_hex.is_file() and standalone_hex.stat().st_size, 'Missing standalone firmware')
     native = ROOT / "tools/stcxx-driver" / HOSTS[host][1]
     require(native.is_file(), f"Build native driver first: {native}")
     run(["node", "scripts/check-eeprom-layout.mjs", "--sdcc",
@@ -260,7 +270,7 @@ def check_hex(path, start, end):
     require(count and home and eof, f"Missing program/reset/EOF: {path}")
 
 
-def assemble(drivers, output):
+def assemble(drivers, output, supersedes=None):
     source_commit, shared_commit = source_commits()
     drivers, output = drivers.resolve(), output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -302,8 +312,27 @@ def assemble(drivers, output):
             require((member.external_attr >> 16) & 0o111, f"Missing executable permission: {binary}")
     tools(output)
     index = output / "package_mcs251_index.json"
+    previous = ROOT / "package_mcs251_index.json"
+    if supersedes:
+        old = json.loads(previous.read_text(encoding="utf-8"))
+        platforms = old['packages'][0]['platforms']
+        matches = [p for p in platforms if p['version'] == version]
+        require(len(matches) == 1 and matches[0]['checksum'] == 'SHA-256:' + supersedes
+                and matches[0]['archiveFileName'] == archive.name, 'Unexpected original release binding')
+        platforms.remove(matches[0])
+        previous = output / 'previous-index.json'
+        save(previous, old)
     run([sys.executable, ROOT / "scripts/create-native-release-index.py", "--platform", archive,
-         "--assets", output, "--previous", ROOT / "package_mcs251_index.json", "--output", index])
+         "--assets", output, "--previous", previous, "--output", index])
+    if supersedes:
+        revised = archive.with_name(archive.stem + '-r2.zip')
+        require(not revised.exists(), 'Refusing to overwrite revised archive')
+        archive.rename(revised)
+        doc = json.loads(index.read_text(encoding='utf-8'))
+        entry = doc['packages'][0]['platforms'][0]
+        entry.update(archiveFileName=revised.name, url=entry['url'].removesuffix(archive.name) + revised.name)
+        save(index, doc)
+        archive = revised
     run([sys.executable, ROOT / "scripts/verify-release-assets.py", index, output, "--version", version])
     report = output / "release-validation.json"
     repository, run_id = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_RUN_ID")
@@ -330,11 +359,12 @@ def main():
     package = commands.add_parser("assemble")
     package.add_argument("--drivers", type=Path, required=True)
     package.add_argument("--output", type=Path, required=True)
+    package.add_argument("--supersedes", help="Exact SHA-256 of the original platform for a same-version r2 reissue")
     args = parser.parse_args()
     if args.command == "validate-host":
         validate_host(args.host, args.work, args.arduino_cli, args.output)
     else:
-        assemble(args.drivers, args.output)
+        assemble(args.drivers, args.output, args.supersedes)
 
 
 if __name__ == "__main__":

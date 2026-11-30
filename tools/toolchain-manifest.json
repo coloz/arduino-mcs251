@@ -6,25 +6,25 @@
     {
       "id": "stcxx-toolchain",
       "packageName": "stcxx-toolchain",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "purpose": "STC C/C++ toolchain: Clang/LLVM-CBE, SDCC, assembler, linker and runtime libraries",
       "license": "Component licenses are preserved under frontend/ and sdcc/",
       "systems": [
         {
           "host": "x86_64-mingw32",
-          "archiveFileName": "stcxx-toolchain-0.3.0-windows-x86_64.zip",
+          "archiveFileName": "stcxx-toolchain-0.3.1-windows-x86_64.zip",
           "archiveRoot": "stcxx-toolchain",
-          "size": 101897449,
-          "sha256": "22e5fbd9ccce4f1f63aee4383f113d00000e03330a8dba632841f14eea600e4f",
-          "url": "https://github.com/coloz/arduino-mcs251/releases/download/v0.0.1/stcxx-toolchain-0.3.0-windows-x86_64.zip"
+          "size": 98816431,
+          "sha256": "13c13c3a7b8de2aeb9eba806a440e8bf2a5dd3cb5fda2c7e23e8e08f9770f127",
+          "url": "https://github.com/coloz/arduino-mcs251/releases/download/v0.0.6/stcxx-toolchain-0.3.1-windows-x86_64.zip"
         },
         {
           "host": "arm64-apple-darwin",
-          "archiveFileName": "stcxx-toolchain-0.3.0-macos-arm64.zip",
+          "archiveFileName": "stcxx-toolchain-0.3.1-macos-arm64.zip",
           "archiveRoot": "stcxx-toolchain",
-          "size": 68344872,
-          "sha256": "9d00fb9c5e9cc7860b8b46d1de1fe7d392f0681479de6111220935f0e8b9e3b9",
-          "url": "https://github.com/coloz/arduino-mcs251/releases/download/v0.0.1/stcxx-toolchain-0.3.0-macos-arm64.zip"
+          "size": 66564560,
+          "sha256": "ecfc4b183f28fc29e7afd2f09a2ebffa1c262e44da5dba6d2e4f5505f359c644",
+          "url": "https://github.com/coloz/arduino-mcs251/releases/download/v0.0.6/stcxx-toolchain-0.3.1-macos-arm64.zip"
         }
       ]
     },
