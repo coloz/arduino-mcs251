@@ -14,10 +14,10 @@
           "architecture": "mcs251",
           "version": "0.0.6",
           "category": "Contributed",
-          "url": "https://github.com/coloz/arduino-mcs251/releases/download/v0.0.6/arduino-mcs251-0.0.6.zip",
-          "archiveFileName": "arduino-mcs251-0.0.6.zip",
-          "checksum": "SHA-256:27a15aaab49c33e84d88060479b6eaed4c6ab8e571a74ac0f819756945c9ea32",
-          "size": "4184319",
+          "url": "https://github.com/coloz/arduino-mcs251/releases/download/v0.0.6/arduino-mcs251-0.0.6-r2.zip",
+          "archiveFileName": "arduino-mcs251-0.0.6-r2.zip",
+          "checksum": "SHA-256:f2ff33ace9d6eb21f358c8ae0b1f60b82f651b3d2d17e2a33d71feaeafc53f0a",
+          "size": "4184405",
           "boards": [
             {
               "name": "STC32G12K128"
@@ -54,7 +54,7 @@
             {
               "packager": "stc",
               "name": "stcxx-toolchain",
-              "version": "0.3.0"
+              "version": "0.3.1"
             },
             {
               "packager": "stc",
@@ -335,6 +335,26 @@
         }
       ],
       "tools": [
+        {
+          "name": "stcxx-toolchain",
+          "version": "0.3.1",
+          "systems": [
+            {
+              "host": "x86_64-mingw32",
+              "url": "https://github.com/coloz/arduino-mcs251/releases/download/v0.0.6/stcxx-toolchain-0.3.1-windows-x86_64.zip",
+              "archiveFileName": "stcxx-toolchain-0.3.1-windows-x86_64.zip",
+              "checksum": "SHA-256:13c13c3a7b8de2aeb9eba806a440e8bf2a5dd3cb5fda2c7e23e8e08f9770f127",
+              "size": "98816431"
+            },
+            {
+              "host": "arm64-apple-darwin",
+              "url": "https://github.com/coloz/arduino-mcs251/releases/download/v0.0.6/stcxx-toolchain-0.3.1-macos-arm64.zip",
+              "archiveFileName": "stcxx-toolchain-0.3.1-macos-arm64.zip",
+              "checksum": "SHA-256:ecfc4b183f28fc29e7afd2f09a2ebffa1c262e44da5dba6d2e4f5505f359c644",
+              "size": "66564560"
+            }
+          ]
+        },
         {
           "name": "stc-cli",
           "version": "0.1.0-stc.2",
